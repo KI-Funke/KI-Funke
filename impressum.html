@@ -2,6 +2,30 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<!-- Google Consent Mode v2: Grundeinstellung "abgelehnt" vor allem anderen. Danach der Google-Tag (GTM-KF5KPR5N):
+     googletagmanager.com wird erst nach Einwilligung geladen (Banner: consent.js; gespeicherte Wahl: localStorage "kf-cookie-wahl"). -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+  gtag('js', new Date());
+  window.kfGtmLaden = function () {
+    if (window.kfGtmGeladen) return;
+    window.kfGtmGeladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KF5KPR5N';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('kf-cookie-wahl') === 'ja') {
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      window.kfGtmLaden();
+    }
+  } catch (e) {}
+</script>
+<script src="consent.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum – KI-Funke.de</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -77,7 +101,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 KI-Funke.de · <a href="index.html">Startseite</a> · <a href="datenschutz.html">Datenschutz</a></div>
+  <div class="wrap">© 2026 KI-Funke.de · <a href="index.html">Startseite</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#cookie-einstellungen" data-cookie-einstellungen>Cookie-Einstellungen</a></div>
 </footer>
 <!-- Robofy-Chat-Knopf: eigene weiße Sprechblase mit Augen (Grafik direkt eingebettet, Vorlage: img/chat-knopf.svg) statt des im Robofy-Konto hinterlegten Symbols -->
 <style>

@@ -2,6 +2,30 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<!-- Google Consent Mode v2: Grundeinstellung "abgelehnt" vor allem anderen. Danach der Google-Tag (GTM-KF5KPR5N):
+     googletagmanager.com wird erst nach Einwilligung geladen (Banner: consent.js; gespeicherte Wahl: localStorage "kf-cookie-wahl"). -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+  gtag('js', new Date());
+  window.kfGtmLaden = function () {
+    if (window.kfGtmGeladen) return;
+    window.kfGtmGeladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KF5KPR5N';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('kf-cookie-wahl') === 'ja') {
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      window.kfGtmLaden();
+    }
+  } catch (e) {}
+</script>
+<script src="consent.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Webdesign Vaterstetten · KI-Funke – Webseiten, Grafik & KI-Bilder</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -907,6 +931,7 @@
       <a href="tel:+491714021134">0171 4021134</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
+      <a href="#cookie-einstellungen" data-cookie-einstellungen>Cookie-Einstellungen</a>
       <span>© 2026 KI-Funke.de</span>
     </div>
   </div>
@@ -980,6 +1005,8 @@
         const antwort = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: daten });
         const ergebnis = await antwort.json().catch(function () { return {}; });
         if (antwort.ok && ergebnis.success) {
+          // Weiter zur Danke-Seite: dort zählt Google Ads die Conversion (Aufruf von danke.html)
+          try { window.location.assign('danke.html'); return; } catch (e) {}
           form.reset();
           form.hidden = true;
           danke.hidden = false;
@@ -1190,7 +1217,7 @@ function verlaufPruefen() {
     function zeigen() {
       if (erledigt || !aktiv() || !dialog.isConnected) return;
       // Nicht über ein anderes offenes Fenster legen (z. B. Bildvorschau); später erneut versuchen
-      if (document.querySelector('dialog[open]') || document.querySelector('.kf-chat-hinweis:not([hidden])')) { setTimeout(zeigen, 5000); return; }
+      if (document.querySelector('dialog[open]') || document.querySelector('.kf-chat-hinweis:not([hidden])') || document.querySelector('.kf-consent:not([hidden])')) { setTimeout(zeigen, 5000); return; }
       erledigt = true;
       merken();
       window.removeEventListener('scroll', beimScrollen);
