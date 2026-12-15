@@ -577,7 +577,8 @@
             <p class="etikett">Einfach und günstig</p>
           </div>
           <h3>Basis</h3>
-          <p class="preis"><small>ab</small> 399 €</p>
+          <p class="preis"><small>ab</small> 599 €</p>
+          <p class="aktion-zeile" data-aktion hidden>Aktion bis 31.01.2027: ab 539 €</p>
           <ul>
             <li>Übersichtliche Startseite mit Leistungen, Kontakt und Anfahrt</li>
             <li>Fürs Handy optimiert</li>
@@ -594,7 +595,8 @@
             <p class="etikett empfehlung">Meine Empfehlung</p>
           </div>
           <h3>Standard</h3>
-          <p class="preis"><small>ab</small> 799 €</p>
+          <p class="preis"><small>ab</small> 999 €</p>
+          <p class="aktion-zeile" data-aktion hidden>Aktion bis 31.01.2027: ab 899 €</p>
           <ul>
             <li>Übersichtliche Startseite mit Leistungen, Kontakt und Anfahrt</li>
             <li>Mehrere Unterseiten, z. B. Leistungen, Galerie, Öffnungszeiten, Team</li>
@@ -614,7 +616,8 @@
             <p class="etikett">Für mehr Inhalte</p>
           </div>
           <h3>Pro</h3>
-          <p class="preis"><small>ab</small> 1.299 €</p>
+          <p class="preis"><small>ab</small> 1.499 €</p>
+          <p class="aktion-zeile" data-aktion hidden>Aktion bis 31.01.2027: ab 1.349 €</p>
           <ul>
             <li>Übersichtliche Startseite mit Leistungen, Kontakt und Anfahrt</li>
             <li>Mehrere Unterseiten, z. B. Leistungen, Galerie, Öffnungszeiten, Team</li>
@@ -652,7 +655,6 @@
           <p><strong>Probieren Sie es gleich aus:</strong> Unser KI-Assistent unten rechts beantwortet Ihre Fragen – so oder so ähnlich kann er auch auf Ihrer Webseite für Sie arbeiten.</p>
           <button class="btn" type="button" id="robofy-oeffnen">Jetzt ausprobieren <span class="pfeil" aria-hidden="true">↘</span></button>
         </div>
-        <p class="angebot-hinweis"><svg width="14" height="14" aria-hidden="true"><use href="#funke"/></svg> Einführungspreis für alle Aufträge bis 31.12.2026</p>
         <p class="upgrade-text">Einmalige Einrichtung plus monatliche Betreuung. Monatlich kündbar.</p>
       </div>
       <div class="plaene">
@@ -660,7 +662,7 @@
           <h3>Chat Start</h3>
           <p class="fuer">Für kleine Betriebe, die Fragen automatisch beantworten wollen.</p>
           <p class="preis">99 € <small>/ Monat</small></p>
-          <p class="einrichtung">+ einmalige Einrichtung: Einführungspreis <strong>99 €</strong> bis 31.12.2026 (Normalpreis <s>245 €</s>)</p>
+          <p class="einrichtung">+ einmalige Einrichtung: <strong>99 €</strong></p>
           <ul>
             <li>KI-Assistent mit Ihren Betriebsdaten</li>
             <li>Bis 300 Gespräche / Monat</li>
@@ -675,7 +677,7 @@
           <p class="empfehlung">Meine Empfehlung</p>
           <p class="fuer">Für Betriebe mit vielen Anfragen, deren Infos sich oft ändern.</p>
           <p class="preis">179 € <small>/ Monat</small></p>
-          <p class="einrichtung">+ einmalige Einrichtung: Einführungspreis <strong>179 €</strong> bis 31.12.2026 (Normalpreis <s>445 €</s>)</p>
+          <p class="einrichtung">+ einmalige Einrichtung: <strong>179 €</strong></p>
           <ul>
             <li>Alles aus Chat Start</li>
             <li>Bis 800 Gespräche / Monat</li>
@@ -689,7 +691,7 @@
           <h3>Chat Profi</h3>
           <p class="fuer">Für Betriebe mit mehreren Standorten oder sehr vielen Gesprächen.</p>
           <p class="preis">249 € <small>/ Monat</small></p>
-          <p class="einrichtung">+ einmalige Einrichtung: Einführungspreis <strong>249 €</strong> bis 31.12.2026 (Normalpreis <s>745 €</s>)</p>
+          <p class="einrichtung">+ einmalige Einrichtung: <strong>249 €</strong></p>
           <ul>
             <li>Alles aus Chat Plus</li>
             <li>Bis 2.000 Gespräche / Monat</li>
@@ -940,12 +942,9 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(function (a) { const ziel = document.querySelector(a.getAttribute('href')); if (ziel) beobachter.observe(ziel); });
 
-    // "Jetzt ausprobieren" öffnet den Robofy-Chat (window.AgentWidget); ist er noch nicht geladen, kurzer Hinweis
+    // "Jetzt ausprobieren": derselbe Ablauf wie der Chat-Knopf (erst Hinweis, dann Robofy laden; siehe chat.js)
     document.getElementById('robofy-oeffnen').addEventListener('click', function () {
-      const w = window.AgentWidget;
-      if (w && typeof w.open === 'function') w.open();
-      else if (w && typeof w.toggle === 'function') w.toggle();
-      else alert('Der Chat lädt gerade. Er erscheint gleich unten rechts.');
+      if (typeof window.kfChatStarten === 'function') window.kfChatStarten(this);
     });
 
     // "Chat-Demo testen" öffnet den echten Chat (lädt Chatbase erst jetzt)
@@ -1110,6 +1109,138 @@ function verlaufPruefen() {
 }
 </script>
 
+<!-- AKTION 10 % bis 31.01.2027, 23:59 Uhr (Europe/Berlin).
+     Aktionszeilen und Pop-up erscheinen nur per JavaScript und nur bis zum Aktionsende; danach verschwinden sie von selbst.
+     Nach der Aktion kann dieser ganze Block samt den Zeilen class="aktion-zeile" gelöscht werden. -->
+<style>
+  .aktion-zeile { margin-top: -6px; font-size: .95rem; font-weight: 600; color: var(--glut-hell); }
+  dialog.aktion { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; border: 1px solid rgba(255, 90, 31, .5); border-radius: 22px; color: var(--text); background: radial-gradient(120% 70% at 80% 0%, rgba(255, 90, 31, .18), transparent 60%), var(--karte); box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .9); }
+  dialog.aktion::backdrop { background: rgba(4, 5, 7, .72); }
+  .aktion-inhalt { position: relative; padding: 30px 26px 26px; }
+  .aktion-zu { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+  .aktion-zu:hover { background: rgba(255, 255, 255, .08); }
+  .aktion-zu svg { width: 20px; height: 20px; }
+  .aktion-marke { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: .9rem; font-weight: 700; color: var(--glut-hell); }
+  .aktion-marke svg { width: 14px; height: 14px; color: var(--glut); }
+  .aktion h2 { padding-right: 40px; font-size: clamp(2rem, 8vw, 2.5rem); line-height: 1; }
+  .aktion-text { margin-top: 12px; color: #d9d7d2; }
+  .aktion-uhr-titel { margin-top: 20px; font-size: .9rem; color: var(--grau); }
+  .aktion-uhr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 22px; }
+  .aktion-uhr div { padding: 12px 6px 10px; border: 1px solid var(--linie); border-radius: 14px; background: rgba(7, 8, 11, .6); text-align: center; }
+  .aktion-uhr span { display: block; font-family: var(--anton); font-size: 2.2rem; line-height: 1; color: var(--glut); font-variant-numeric: tabular-nums; }
+  .aktion-uhr small { display: block; margin-top: 6px; font-size: .85rem; color: var(--grau); }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.aktion[open] { animation: aktion-rein .25s ease-out; }
+    @keyframes aktion-rein { from { opacity: 0; translate: 0 12px; } }
+  }
+</style>
+<dialog class="aktion" id="aktion" aria-labelledby="aktion-titel" aria-describedby="aktion-text">
+  <div class="aktion-inhalt">
+    <button class="aktion-zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+    <p class="aktion-marke"><svg aria-hidden="true"><use href="#funke"/></svg> Aktion für neue Webseiten</p>
+    <h2 id="aktion-titel">10 % Rabatt bis 31. Januar</h2>
+    <p class="aktion-text" id="aktion-text">Wer bis zum 31.01.2027 eine neue Webseite beauftragt, bekommt 10 % Rabatt auf alle Webseiten-Pakete.</p>
+    <p class="aktion-uhr-titel" id="aktion-uhr-titel">Die Aktion endet in</p>
+    <div class="aktion-uhr" role="timer" aria-labelledby="aktion-uhr-titel">
+      <div><span data-uhr="tage">0</span><small>Tage</small></div>
+      <div><span data-uhr="stunden">0</span><small>Stunden</small></div>
+      <div><span data-uhr="minuten">0</span><small>Minuten</small></div>
+    </div>
+    <button class="btn voll" type="button" id="aktion-anfragen">Jetzt anfragen <span class="pfeil" aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+<script>
+  (function () {
+    // Feste Endzeit: 31.01.2027, 23:59 Uhr deutscher Zeit (Winterzeit, UTC+1). Der Countdown rechnet immer von jetzt bis dorthin und setzt sich nie zurück.
+    var ENDE = Date.parse('2027-01-31T23:59:00+01:00');
+    var SCHLUESSEL = 'kf-aktion-gezeigt';
+    var dialog = document.getElementById('aktion');
+    var zeilen = document.querySelectorAll('[data-aktion]');
+
+    function aktiv() { return Date.now() < ENDE; }
+    function beenden() {
+      zeilen.forEach(function (z) { z.hidden = true; });
+      if (dialog.open) dialog.close();
+      dialog.remove();
+    }
+    if (!aktiv()) { beenden(); return; }
+    zeilen.forEach(function (z) { z.hidden = false; });
+
+    // Countdown in Tagen, Stunden, Minuten
+    var felder = {};
+    dialog.querySelectorAll('[data-uhr]').forEach(function (el) { felder[el.getAttribute('data-uhr')] = el; });
+    function uhr() {
+      var rest = ENDE - Date.now();
+      if (rest <= 0) { beenden(); return false; }
+      var min = Math.floor(rest / 60000);
+      felder.tage.textContent = Math.floor(min / 1440);
+      felder.stunden.textContent = Math.floor(min % 1440 / 60);
+      felder.minuten.textContent = min % 60;
+      return true;
+    }
+    uhr();
+    setInterval(function () { if (!aktiv()) beenden(); else if (dialog.open) uhr(); }, 15000);
+
+    // Einmal pro Sitzung zeigen
+    function schonGezeigt() { try { return sessionStorage.getItem(SCHLUESSEL) === '1'; } catch (e) { return false; } }
+    function merken() { try { sessionStorage.setItem(SCHLUESSEL, '1'); } catch (e) {} }
+    var erledigt = schonGezeigt();
+    var vorherFokus = null;
+
+    function zeigen() {
+      if (erledigt || !aktiv() || !dialog.isConnected) return;
+      // Nicht über ein anderes offenes Fenster legen (z. B. Bildvorschau); später erneut versuchen
+      if (document.querySelector('dialog[open]') || document.querySelector('.kf-chat-hinweis:not([hidden])')) { setTimeout(zeigen, 5000); return; }
+      erledigt = true;
+      merken();
+      window.removeEventListener('scroll', beimScrollen);
+      if (!uhr()) return;
+      vorherFokus = document.activeElement;
+      if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+      document.getElementById('aktion-anfragen').focus();
+    }
+    function beimScrollen() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= 0.4) zeigen();
+    }
+    if (!erledigt) {
+      setTimeout(zeigen, 8000);
+      window.addEventListener('scroll', beimScrollen, { passive: true });
+    }
+
+    function schliessen() {
+      if (dialog.open) dialog.close();
+    }
+    dialog.addEventListener('close', function () {
+      if (vorherFokus && typeof vorherFokus.focus === 'function' && document.contains(vorherFokus)) vorherFokus.focus({ preventScroll: true });
+    });
+    dialog.querySelector('.aktion-zu').addEventListener('click', schliessen);
+    // Klick neben das Fenster (auf den abgedunkelten Hintergrund) schließt es
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) schliessen(); });
+    // ESC schließt ein modales <dialog> von selbst; für Browser ohne showModal zusätzlich:
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dialog.open) schliessen(); });
+
+    // "Jetzt anfragen": zum Formular springen und die Aktion ins Nachrichtenfeld schreiben
+    document.getElementById('aktion-anfragen').addEventListener('click', function () {
+      var TEXT = 'Ich möchte die 10-%-Aktion nutzen.';
+      var feld = document.getElementById('kontakt-nachricht');
+      vorherFokus = null;
+      schliessen();
+      if (feld) {
+        var alt = feld.value.trim();
+        if (alt.indexOf(TEXT) === -1) feld.value = alt ? TEXT + '\n' + alt : TEXT;
+      }
+      // Erst nach dem Schließen scrollen: der Browser setzt beim Schließen den Fokus zurück und würde das Scrollen sonst abbrechen
+      setTimeout(function () {
+        var ziel = document.getElementById('kontakt');
+        var sanft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (ziel) ziel.scrollIntoView({ behavior: sanft ? 'smooth' : 'auto' });
+        if (feld) setTimeout(function () { feld.focus({ preventScroll: true }); }, sanft ? 700 : 0);
+      }, 60);
+    });
+  })();
+</script>
+
 <!-- Robofy-Chat-Knopf: eigene weiße Sprechblase mit Augen (Grafik direkt eingebettet, Vorlage: img/chat-knopf.svg) statt des im Robofy-Konto hinterlegten Symbols -->
 <style>
   button[aria-label="Open chat"] img[alt="Widget Bubble icon"] { display: none !important; }
@@ -1117,19 +1248,6 @@ function verlaufPruefen() {
   @media (min-width: 768px) { button[aria-label="Open chat"] { width: 46px !important; height: 46px !important; right: 14px !important; bottom: 14px !important; } }
   body:not(.chat-auf) button[aria-label="Open chat"] { background: #ff5a1f url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cstyle%3E%20.blick%20%7B%20animation%3A%20blick%206s%20ease-in-out%20infinite%3B%20%7D%20.lid%20%7B%20animation%3A%20blinzeln%206s%20linear%20infinite%3B%20transform-origin%3A%2028px%2026px%3B%20%7D%20%40keyframes%20blick%20%7B%200%25%2C%2018%25%20%7B%20transform%3A%20translateX(0)%3B%20%7D%2026%25%2C%2042%25%20%7B%20transform%3A%20translateX(-3.5px)%3B%20%7D%2052%25%2C%2068%25%20%7B%20transform%3A%20translateX(3.5px)%3B%20%7D%2078%25%2C%20100%25%20%7B%20transform%3A%20translateX(0)%3B%20%7D%20%7D%20%40keyframes%20blinzeln%20%7B%200%25%2C%2086%25%2C%2092%25%2C%20100%25%20%7B%20transform%3A%20scaleY(1)%3B%20%7D%2089%25%20%7B%20transform%3A%20scaleY(.12)%3B%20%7D%20%7D%20%40media%20(prefers-reduced-motion%3A%20reduce)%20%7B%20.blick%2C%20.lid%20%7B%20animation%3A%20none%3B%20%7D%20%7D%20%3C%2Fstyle%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M15%2013h26a7%207%200%200%201%207%207v12a7%207%200%200%201-7%207H27l-8%206.5V39h-4a7%207%200%200%201-7-7V20a7%207%200%200%201%207-7z%22%2F%3E%3Cg%20class%3D%22lid%22%3E%3Cg%20class%3D%22blick%22%20fill%3D%22%2307080b%22%3E%3Cellipse%20cx%3D%2221.5%22%20cy%3D%2226%22%20rx%3D%223.4%22%20ry%3D%224.6%22%2F%3E%3Cellipse%20cx%3D%2234.5%22%20cy%3D%2226%22%20rx%3D%223.4%22%20ry%3D%224.6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / 100% no-repeat !important; }
 </style>
-<script>
-  (function () {
-    var versuche = 0;
-    function verbinden() {
-      var w = window.AgentWidget;
-      if (!w || typeof w.on !== 'function') { if (++versuche < 100) setTimeout(verbinden, 300); return; }
-      w.on('open', function () { document.body.classList.add('chat-auf'); });
-      w.on('close', function () { document.body.classList.remove('chat-auf'); });
-    }
-    verbinden();
-  })();
-</script>
-<!-- Robofy-Chat -->
 <script>
 /* Chat-Beispiel: wechselt zwischen mehreren erfundenen Betrieben */
 (function () {
@@ -1204,6 +1322,7 @@ function verlaufPruefen() {
 })();
 </script>
 
-<script> (function () { var s = document.createElement("script"); s.src = "https://agents.robofy.ai/embed/agent-widget.js?v=" + Date.now(); s.setAttribute("data-pid", "4740"); s.setAttribute("data-cid", "6yVMIreD1zwwVTJgNh9tzM2h43vsd7iPMniNgx2ariw"); document.body.appendChild(s); })(); </script>
+<!-- Robofy-Chat: wird erst nach Klick auf den Chat-Knopf und "Chat starten" geladen (siehe chat.js) -->
+<script src="chat.js" defer></script>
 </body>
 </html>
