@@ -1,6 +1,6 @@
 /* Cookie-Banner mit Einwilligung (Google Consent Mode v2) – eingebunden auf allen Seiten.
-   Die Grundeinstellung "alles abgelehnt" und das Laden von gtm.js stehen ganz oben im <head> jeder Seite
-   (window.kfGtmLaden). Diese Datei zeigt das Banner, speichert die Wahl und öffnet es über
+   Die Grundeinstellung "alles abgelehnt" und das Laden des Google-Tags (gtag.js) stehen ganz oben im <head> jeder Seite
+   (window.kfTagLaden). Diese Datei zeigt das Banner, speichert die Wahl und öffnet es über
    "Cookie-Einstellungen" im Footer wieder (Elemente mit data-cookie-einstellungen). */
 (function () {
   var SCHLUESSEL = 'kf-cookie-wahl'; // 'ja' oder 'nein'
@@ -99,7 +99,7 @@
     verstecken();
     if (wahl === 'ja') {
       gtag('consent', 'update', ALLES_JA);
-      if (typeof window.kfGtmLaden === 'function') window.kfGtmLaden();
+      if (typeof window.kfTagLaden === 'function') window.kfTagLaden();
       conversion();
     } else {
       gtag('consent', 'update', ALLES_NEIN);
@@ -116,7 +116,7 @@
     zeigen(true);
   });
 
-  // Erstbesuch: Banner zeigen. Bei gespeicherter Zustimmung lädt der Kopf-Code gtm.js bereits.
+  // Erstbesuch: Banner zeigen. Bei gespeicherter Zustimmung lädt der Kopf-Code das Google-Tag bereits.
   var gespeichert = lesen();
   if (gespeichert !== 'ja' && gespeichert !== 'nein') zeigen(false);
   conversion();

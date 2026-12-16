@@ -2,26 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<!-- Google Consent Mode v2: Grundeinstellung "abgelehnt" vor allem anderen. Danach der Google-Tag (GTM-KF5KPR5N):
+<!-- Google Consent Mode v2: Grundeinstellung "abgelehnt" vor allem anderen. Danach das Google-Tag (gtag.js, AW-18636155426):
      googletagmanager.com wird erst nach Einwilligung geladen (Banner: consent.js; gespeicherte Wahl: localStorage "kf-cookie-wahl"). -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-  gtag('js', new Date());
-  window.kfGtmLaden = function () {
-    if (window.kfGtmGeladen) return;
-    window.kfGtmGeladen = true;
-    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  // Lädt das Google-Tag – nur aufrufen, nachdem die Einwilligung erteilt wurde
+  window.kfTagLaden = function () {
+    if (window.kfTagGeladen) return;
+    window.kfTagGeladen = true;
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KF5KPR5N';
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18636155426';
     document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'AW-18636155426');
   };
   try {
     if (localStorage.getItem('kf-cookie-wahl') === 'ja') {
       gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-      window.kfGtmLaden();
+      window.kfTagLaden();
     }
   } catch (e) {}
 </script>
